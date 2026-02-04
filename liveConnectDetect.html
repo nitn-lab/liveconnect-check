@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Connect Detection Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #0b5ed7;
+      color: white;
+    }
+    button:hover {
+      background: #084298;
+    }
+    .msg {
+      margin-top: 20px;
+      font-size: 14px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>XYZ Portal</h2>
+    <p>Login requires Live Connect</p>
+
+    <button onclick="checkLiveConnect()">Login</button>
+
+    <div id="message" class="msg"></div>
+  </div>
+
+  <script>
+    function checkLiveConnect() {
+      const msg = document.getElementById("message");
+      msg.innerText = "";
+
+      let appOpened = false;
+
+      // Try to open Live Connect (Zoom-style)
+      window.location.href = "liveconnect://check";
+
+      // If app does NOT open, fallback after delay
+      setTimeout(() => {
+        if (!appOpened) {
+          msg.innerHTML = `
+            Live Connect is not installed.<br><br>
+            <a href="#" onclick="alert('Download Live Connect installer here')">
+              Download Live Connect
+            </a>
+          `;
+        }
+      }, 1800);
+
+      // If protocol exists, browser hands control to OS
+      appOpened = true;
+    }
+  </script>
+
+</body>
+</html>
